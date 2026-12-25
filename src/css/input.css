@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@import "flowbite/src/themes/default";
+@plugin "flowbite/plugin";
+@source "../../node_modules/flowbite";
+
+@font-face {
+    font-family: Inter;
+    src: url(../Inter/Inter-VariableFont_opsz\,wght.ttf);
+}

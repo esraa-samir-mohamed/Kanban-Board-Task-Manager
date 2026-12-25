@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kanban Board | Task Manager</title>
+    <link rel="icon" href="./icon/vite.svg">
+    <link rel="stylesheet" href="./src/css/all.min.css" />
+    <link rel="stylesheet" href="./src/css/output.css" />
+  </head>
+  <body class="bg-[#F5F8FA]">
+    <!-- navbar -->
+    <header>
+      <nav
+        class="bg-linear-to-r from-[#5D36F7] to-[#9219FA] fixed top-0 right-0 left-0"
+      >
+        <div class="container mx-auto px-5 py-3">
+          <div class="flex justify-between">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-table-columns text-white fa-xl"></i>
+              <h1 class="text-white text-xl font-bold">Kanban</h1>
+            </div>
+            <!-- Modal toggle -->
+            <button
+              type="button"
+              class="bg-[#A945FB] px-3 py-2 rounded-xl hover:bg-[#B55BFC]"
+              data-modal-target="crud-modal"
+              data-modal-toggle="crud-modal"
+              id="addModalTrigger"
+            >
+              <i class="fa-solid fa-plus text-white"></i>
+            </button>
+            <div
+              id="toast-top-right"
+              class="hidden fixed items-center w-full bg-green-800 max-w-xs p-4 text-body rounded-base shadow-xs border top-5 inset-e-5"
+              role="alert"
+            >
+              <div
+                id="toastMessage"
+                class="text-sm font-normal text-white"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main class="pt-24">
+      <!-- modal -->
+      <section>
+        <!-- Main modal -->
+        <div
+          id="crud-modal"
+          tabindex="-1"
+          aria-hidden="true"
+          class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full"
+        >
+          <div class="relative p-4 w-full max-w-md max-h-full">
+            <!-- Modal content -->
+            <div
+              class="relative bg-neutral-primary-soft border border-default rounded-base shadow-sm p-4 md:p-6"
+            >
+              <!-- Modal header -->
+              <div
+                class="flex items-center justify-between border-b border-default pb-4 md:pb-5"
+              >
+                <h3 class="text-lg font-semibold text-heading" id="modalTitle">
+                  Create New Task
+                </h3>
+                <button
+                  type="button"
+                  class="text-body bg-transparent hover:bg-neutral-tertiary hover:text-heading rounded-base text-sm w-9 h-9 ms-auto inline-flex justify-center items-center"
+                  data-modal-hide="crud-modal"
+                  id="closeModalBtn"
+                >
+                  <svg
+                    class="w-5 h-5"
+                    aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M6 18 17.94 6M18 18 6.06 6"
+                    />
+                  </svg>
+                  <span class="sr-only">Close modal</span>
+                </button>
+              </div>
+              <!-- Modal body -->
+              <form action="#" id="taskForm">
+                <div class="grid gap-4 grid-cols-2 py-4 md:py-6">
+                  <div class="col-span-2">
+                    <label
+                      for="task"
+                      class="block mb-2.5 text-sm font-medium text-heading opacity-75"
+                    >
+                      <i class="fa-solid fa-heading text-slate-400"></i> Task
+                      Title <span class="ps-1 text-red-600">*</span></label
+                    >
+                    <input
+                      type="text"
+                      name="task"
+                      id="title"
+                      class="border aria-invalid:border-red-500 aria-invalid:ring-1 aria-invalid:ring-red-500 border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-[#615FFF] block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+                      placeholder="What needs to be done?"
+                      aria-invalid="false"
+                    />
+                    <div
+                      id="titleError"
+                      class="text-xs hidden text-red-600"
+                    ></div>
+                  </div>
+                  <div class="col-span-2 sm:col-span-1">
+                    <label
+                      for="Priority"
+                      class="block mb-2.5 text-sm font-medium text-heading opacity-75"
+                      ><i class="fa-solid fa-flag text-slate-400"></i>
+                      Priority</label
+                    >
+                    <select
+                      id="priority"
+                      class="block w-full bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-[#615FFF] px-3 py-2.5 shadow-xs placeholder:text-body"
+                    >
+                      <option value="Low">Low</option>
+                      <option value="Medium" selected>Medium</option>
+                      <option value="High">High</option>
+                    </select>
+                  </div>
+                  <div class="col-span-2 sm:col-span-1">
+                    <label
+                      for="Date"
+                      class="block mb-2.5 text-sm font-medium text-heading opacity-75"
+                      ><i class="fa-regular fa-calendar text-slate-400"></i> Due
+                      Date</label
+                    >
+                    <input
+                      type="date"
+                      name="Date"
+                      id="date"
+                      class="bg-neutral-secondary-medium aria-invalid:border-red-500 aria-invalid:ring-1 aria-invalid:ring-red-500 border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-[#615FFF] block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+                      aria-invalid="false"
+                    />
+                    <div
+                      id="dateError"
+                      class="text-xs hidden text-red-600"
+                    ></div>
+                  </div>
+
+                  <div class="col-span-2">
+                    <label
+                      for="description"
+                      class="block mb-2.5 text-sm font-medium text-heading opacity-75"
+                    >
+                      <i class="fa-solid fa-align-left text-slate-400"></i>
+                      Description</label
+                    >
+                    <textarea
+                      id="description"
+                      rows="4"
+                      maxlength="500"
+                      class="bg-neutral-secondary-medium border resize-none border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-[#615FFF] block w-full p-3.5 shadow-xs placeholder:text-body"
+                      placeholder="Add more details about this task..."
+                    ></textarea>
+                    <p
+                      class="col-span-2 text-slate-400 text-xs text-right pt-1"
+                    >
+                      0/500
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-center space-x-4 pt-4 md:pt-6">
+                  <button
+                    data-modal-hide="crud-modal"
+                    type="button"
+                    class="text-body w-1/2 bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-lg px-4 py-3 focus:outline-none"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    class="whitespace-nowrap inline-flex w-1/2 items-center justify-center text-white bg-brand hover:bg-brand-strong box-border border border-transparent focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-lg px-4 py-3 focus:outline-none"
+                    id="addBtn"
+                  >
+                    <i id="submitBtnIcon" class="fa-solid fa-plus"></i>
+
+                    <span id="submitBtnText" class="whitespace-nowrap"
+                      >Add Task</span
+                    >
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- hero section -->
+      <section>
+        <div class="container mx-auto px-5">
+          <div class="flex flex-col gap-5 px-3 md:flex-row">
+            <!-- todo -->
+            <div
+              class="bg-[#FBFDFD] w-full md:flex-1 rounded-2xl p-5 flex flex-col min-h-[calc(100vh-100px)] border border-slate-200 shadow-sm"
+            >
+              <div class="flex items-center gap-3">
+                <div class="bg-[#F1F5F9] p-2 rounded-xl">
+                  <i class="fa-solid fa-clipboard-list text-slate-500"></i>
+                </div>
+                <div>
+                  <p class="font-semibold">To Do</p>
+                  <p class="opacity-50 text-xs" id="todoCount">0 tasks</p>
+                </div>
+              </div>
+              <div class="text-center mt-20 hidden" id="todoEmptyState">
+                <i class="fa-solid fa-folder-open fa-2xl opacity-20"></i>
+                <p class="opacity-50 text-sm mt-4">No tasks yet</p>
+                <p class="opacity-50 text-xs">Click + to add one</p>
+              </div>
+              <div id="todoTasks"></div>
+            </div>
+            <!-- inprogress -->
+            <div
+              class="bg-[#FBFDFD] w-full md:flex-1 rounded-2xl p-5 flex flex-col min-h-[calc(100vh-100px)] border border-slate-200/50 shadow-sm"
+            >
+              <div class="flex items-center gap-3">
+                <div class="bg-[#FFFBEB] p-2 rounded-xl">
+                  <i class="fa-solid fa-spinner text-[#FE9C05]"></i>
+                </div>
+                <div>
+                  <p class="font-semibold">In Progress</p>
+                  <p class="opacity-50 text-xs" id="inProgressCount">0 tasks</p>
+                </div>
+              </div>
+              <div class="text-center mt-20 hidden" id="inProgressEmptyState">
+                <i class="fa-solid fa-folder-open fa-2xl opacity-20"></i>
+                <p class="opacity-50 text-sm mt-4">No tasks yet</p>
+                <p class="opacity-50 text-xs">Click + to add one</p>
+              </div>
+              <div id="inProgressTasks"></div>
+            </div>
+            <!-- complete -->
+            <div
+              class="bg-[#FBFDFD] w-full md:flex-1 rounded-2xl p-5 flex flex-col min-h-[calc(100vh-100px)] border border-slate-200/50 shadow-sm"
+            >
+              <div class="flex items-center gap-3">
+                <div class="bg-[#ECFDF5] p-2 rounded-xl">
+                  <i class="fa-solid fa-circle-check text-[#00BC7D]"></i>
+                </div>
+                <div>
+                  <p class="font-semibold">Completed</p>
+                  <p class="opacity-50 text-xs" id="completedCount">0 tasks</p>
+                </div>
+              </div>
+              <div class="text-center mt-20 hidden" id="completedEmptyState">
+                <i class="fa-solid fa-folder-open fa-2xl opacity-20"></i>
+                <p class="opacity-50 text-sm mt-4">No tasks yet</p>
+                <p class="opacity-50 text-xs">Click + to add one</p>
+              </div>
+              <div id="completedTasks"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <footer>
+        <div class="bg-[#131D31] py-3 mt-10">
+          <p class="text-white text-center opacity-75">
+            Made with <i class="fa-solid fa-heart text-red-800"></i> by Route
+            Academy
+          </p>
+        </div>
+      </footer>
+    </main>
+    <script src="./vendor/flowbite.min.js"></script>
+    <script src="./dist/js/main.js"></script>
+  </body>
+</html>
